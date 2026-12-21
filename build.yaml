@@ -1,11 +1,31 @@
 # Corne (classic, 3x6) on nice!nano v2 / nRF52840 clones.
 # west.yml pins ZMK v0.3, where the v2 board is called nice_nano_v2
 # (plain "nice_nano" there is the v1 board).
+#
+# Two keyboards share the same keymap and differ only in name:
+# - Xmas Corne White: names come from config/corne.conf
+# - Xmas Corne Green: names overridden with cmake-args below
+# Bluetooth names must stay at 16 characters or less (see config/corne.conf).
 ---
 include:
+  # Christmas Corne White
   - board: nice_nano_v2
     shield: corne_left
+    artifact-name: xmas_corne_white_left
   - board: nice_nano_v2
     shield: corne_right
+    artifact-name: xmas_corne_white_right
+
+  # Christmas Corne Green
+  - board: nice_nano_v2
+    shield: corne_left
+    cmake-args: -DCONFIG_ZMK_KEYBOARD_NAME='"Christmas Corne Green"' -DCONFIG_BT_DEVICE_NAME='"Xmas Corne Green"'
+    artifact-name: xmas_corne_green_left
+  - board: nice_nano_v2
+    shield: corne_right
+    cmake-args: -DCONFIG_ZMK_KEYBOARD_NAME='"Christmas Corne Green"' -DCONFIG_BT_DEVICE_NAME='"Xmas Corne Green"'
+    artifact-name: xmas_corne_green_right
+
+  # Clears Bluetooth pairings; works on either keyboard
   - board: nice_nano_v2
     shield: settings_reset
